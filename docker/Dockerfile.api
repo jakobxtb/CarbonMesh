@@ -1,0 +1,6 @@
+FROM debian:bookworm-slim
+WORKDIR /app
+COPY . .
+RUN apt-get update && apt-get install -y --no-install-recommends g++ cmake make libsqlite3-dev && cmake -S . -B build && cmake --build build -j2 && rm -rf /var/lib/apt/lists/*
+EXPOSE 8080
+CMD ["./build/carbonmesh","demo"]

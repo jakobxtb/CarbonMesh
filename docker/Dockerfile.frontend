@@ -1,0 +1,7 @@
+FROM node:20-alpine
+WORKDIR /app
+COPY web/package.json web/tsconfig.json web/next.config.mjs web/next-env.d.ts ./
+COPY web/app ./app
+RUN npm install && npm run build
+EXPOSE 3000
+CMD ["npm","run","dev"]
